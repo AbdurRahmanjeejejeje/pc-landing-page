@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quantum Forge - Precision Engineered Performance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-dark: #0b1326;
+            --secondary-dark: #131b2e;
+            --tertiary-dark: #171f33;
+            --darker: #060e20;
+            --card-dark: #222a3d;
+            --input-dark: #2d3449;
+            --text-light: #dae2fd;
+            --text-muted: #c2c6d6;
+            --text-dim: #6b7280;
+            --accent-blue: #4cd7f6;
+            --accent-light: #adc6ff;
+            --button-gradient: linear-gradient(135deg, #4d8eff 0%, #002e6a 100%);
+            --border-light: rgba(66, 71, 84, 0.1);
+            --border-accent: rgba(173, 198, 255, 0.2);
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            background: linear-gradient(90deg, #0b1326 0%, #0b1326 100%);
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* NAVIGATION */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            backdrop-filter: blur(12px);
+            background: rgba(11, 19, 38, 0.8);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 1000;
+            box-shadow: 0px 1px 2px rgba(0, 0, 0, 0.05);
+        }
+
+        .nav-container {
+            max-width: 1440px;
+            height: 80px;
+            margin: 0 auto;
+            padding: 0 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .nav-logo {
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--accent-light);
+            letter-spacing: -0.05em;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 24px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-light);
+        }
+
+        .nav-links a.active {
+            color: var(--accent-light);
+            border-bottom: 2px solid var(--accent-light);
+            padding-bottom: 6px;
+        }
+
+        .nav-actions {
+            display: flex;
+            gap: 8px;
+        }
+
+        .nav-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            margin-top: 80px;
+            min-height: 100vh;
+            background: linear-gradient(135deg, rgba(11, 19, 38, 0.9) 0%, rgba(11, 19, 38, 0.7) 100%);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            opacity: 0.3;
+        }
+
+        .hero-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #0b1326 0%, rgba(11, 19, 38, 0) 100%);
+            z-index: 1;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1440px;
+            width: 100%;
+            margin: 0 auto;
+            padding: 0 64px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .hero-text h2 {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .hero-text h1 {
+            font-size: 48px;
+            font-weight: 800;
+            color: var(--text-light);
+            letter-spacing: -0.03em;
+            line-height: 1.2;
+            margin-bottom: 24px;
+        }
+
+        .hero-text h1 .highlight {
+            color: var(--accent-light);
+        }
+
+        .hero-text p {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 24px;
+            max-width: 576px;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 24px;
+            margin-top: 32px;
+        }
+
+        .btn {
+            padding: 25px 48px;
+            border-radius: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            border: none;
+            cursor: pointer;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            text-align: center;
+        }
+
+        .btn-primary {
+            background: var(--button-gradient);
+            color: #002e6a;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(77, 142, 255, 0.2);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--text-light);
+            border: 1px solid #424754;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--accent-light);
+            color: var(--accent-light);
+        }
+
+        .hero-image {
+            position: relative;
+            aspect-ratio: 1;
+        }
+
+        .hero-image-card {
+            backdrop-filter: blur(6px);
+            background: rgba(30, 41, 59, 0.7);
+            border: 2px solid var(--border-accent);
+            border-radius: 12px;
+            padding: 50px;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .hero-image-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .hero-badge {
+            position: absolute;
+            bottom: -8px;
+            left: -8px;
+            backdrop-filter: blur(6px);
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .hero-badge img {
+            width: 16px;
+            height: 20px;
+        }
+
+        .hero-badge-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* ACHIEVEMENTS */
+        .achievements {
+            background: var(--secondary-dark);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+            padding: 49px 64px;
+        }
+
+        .achievements-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .achievement-item {
+            text-align: center;
+        }
+
+        .achievement-number {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-light);
+            line-height: 1.2;
+            margin-bottom: 4px;
+        }
+
+        .achievement-label {
+            font-size: 12px;
+            font-weight: 500;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* SECTION HEADER */
+        .section-header {
+            margin-bottom: 24px;
+        }
+
+        .section-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-blue);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .section-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-light);
+            letter-spacing: -0.02em;
+        }
+
+        /* PRODUCT CATEGORIES */
+        .categories {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 80px 64px;
+        }
+
+        .categories-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            margin-bottom: 24px;
+        }
+
+        .categories-header .section-header {
+            margin: 0;
+        }
+
+        .view-all {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            color: var(--accent-light);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(12, 1fr);
+            gap: 24px;
+            margin-bottom: 24px;
+        }
+
+        .category-card {
+            backdrop-filter: blur(6px);
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(66, 71, 84, 0.2);
+            border-radius: 8px;
+            overflow: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            cursor: pointer;
+            transition: all 0.3s;
+            min-height: 256px;
+        }
+
+        .category-card:hover {
+            border-color: var(--accent-light);
+            transform: translateY(-4px);
+        }
+
+        .category-card.large {
+            grid-column: span 8;
+            min-height: 600px;
+        }
+
+        .category-card.medium {
+            grid-column: span 4;
+            min-height: 256px;
+        }
+
+        .category-card.tall {
+            min-height: auto;
+        }
+
+        .category-card-bg {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+            opacity: 0.6;
+        }
+
+        .category-card-bg img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .category-card-gradient {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, #0b1326 0%, rgba(11, 19, 38, 0) 100%);
+            z-index: 1;
+        }
+
+        .category-card-content {
+            position: relative;
+            z-index: 2;
+            padding: 48px;
+        }
+
+        .category-card.medium .category-card-content {
+            padding: 24px;
+        }
+
+        .category-tag {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .category-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-light);
+            margin-bottom: 8px;
+        }
+
+        .category-card.medium .category-title {
+            font-size: 24px;
+        }
+
+        .category-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            max-width: 448px;
+        }
+
+        /* CUSTOM PC SECTION */
+        .custom-pc {
+            background: var(--darker);
+            padding: 80px 64px;
+        }
+
+        .custom-pc-container {
+            max-width: 1440px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            align-items: center;
+        }
+
+        .custom-pc-image {
+            position: relative;
+        }
+
+        .custom-pc-image img {
+            width: 100%;
+            height: auto;
+            border-radius: 16px;
+            border: 1px solid var(--border-accent);
+            box-shadow: 0px 20px 25px -5px rgba(0, 0, 0, 0.1),
+                        0px 8px 10px -6px rgba(0, 0, 0, 0.1);
+        }
+
+        .custom-pc-content h2 {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .custom-pc-content h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-light);
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+            line-height: 1.2;
+        }
+
+        .custom-pc-content p {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 24px;
+        }
+
+        .features-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 24px 0;
+        }
+
+        .feature-item {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .feature-icon {
+            width: 20px;
+            height: 20px;
+            flex-shrink: 0;
+        }
+
+        .feature-icon img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .feature-text {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            max-width: 1440px;
+            margin: 0 auto;
+            padding: 80px 64px;
+        }
+
+        .services-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .services-header .section-title {
+            text-align: center;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+
+        .service-card {
+            backdrop-filter: blur(6px);
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 8px;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .service-icon {
+            width: 30px;
+            height: 30px;
+        }
+
+        .service-icon img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .service-title {
+            font-size: 24px;
+            font-weight: 600;
+            color: var(--text-light);
+            margin-top: 12px;
+        }
+
+        .service-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.5;
+            padding-bottom: 12px;
+        }
+
+        .service-link {
+            border-bottom: 1px solid var(--border-accent);
+            padding-bottom: 5px;
+            text-decoration: none;
+        }
+
+        .service-link-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--accent-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        /* REVIEWS SECTION */
+        .reviews {
+            background: var(--tertiary-dark);
+            padding: 80px 64px;
+        }
+
+        .reviews-container {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .reviews-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .review-card {
+            background: var(--card-dark);
+            border-radius: 8px;
+            padding: 48px;
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .review-stars {
+            display: flex;
+            gap: 4px;
+        }
+
+        .review-stars img {
+            width: 20px;
+            height: 20px;
+        }
+
+        .review-text {
+            font-size: 16px;
+            color: var(--text-light);
+            font-style: italic;
+            line-height: 1.5;
+        }
+
+        .review-author {
+            display: flex;
+            gap: 24px;
+            align-items: flex-start;
+            padding-top: 24px;
+            border-top: 1px solid rgba(66, 71, 84, 0.1);
+        }
+
+        .review-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            flex-shrink: 0;
+        }
+
+        .review-info h4 {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+        }
+
+        .review-info p {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .review-badge {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 42.5px;
+            height: 30px;
+        }
+
+        .review-card {
+            position: relative;
+        }
+
+        /* FAQ SECTION */
+        .faq {
+            max-width: 896px;
+            margin: 0 auto;
+            padding: 80px 64px;
+        }
+
+        .faq-header {
+            text-align: center;
+            margin-bottom: 80px;
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .faq-item {
+            border-bottom: 1px solid var(--border-light);
+            padding-bottom: 25px;
+            cursor: pointer;
+        }
+
+        .faq-question {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 24px;
+        }
+
+        .faq-question h3 {
+            font-size: 18px;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+
+        .faq-toggle {
+            width: 12px;
+            height: 7.4px;
+            flex-shrink: 0;
+        }
+
+        .faq-toggle img {
+            width: 100%;
+            height: 100%;
+        }
+
+        .faq-answer {
+            display: none;
+            margin-top: 16px;
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        .faq-item.open .faq-answer {
+            display: block;
+        }
+
+        /* CONTACT FORM SECTION */
+        .contact {
+            background: var(--secondary-dark);
+            padding: 80px 64px;
+        }
+
+        .contact-container {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .contact-card {
+            backdrop-filter: blur(6px);
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 16px;
+            padding: 81px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+        }
+
+        .contact-info h1 {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--text-light);
+            letter-spacing: -0.02em;
+            margin-bottom: 12px;
+            line-height: 1.2;
+        }
+
+        .contact-info p {
+            font-size: 18px;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 36px;
+        }
+
+        .contact-details {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .contact-detail {
+            display: flex;
+            gap: 24px;
+            align-items: center;
+        }
+
+        .contact-icon {
+            width: 40px;
+            height: 40px;
+            background: rgba(173, 198, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .contact-icon img {
+            width: 100%;
+            height: 100%;
+            padding: 8px;
+        }
+
+        .contact-text {
+            font-size: 16px;
+            color: var(--text-light);
+        }
+
+        .form-container {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+        }
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-muted);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+        }
+
+        .form-input,
+        .form-select {
+            background: var(--input-dark);
+            border: none;
+            border-radius: 4px;
+            padding: 10px 12px;
+            font-size: 16px;
+            color: var(--text-light);
+            font-family: inherit;
+        }
+
+        .form-input::placeholder,
+        .form-select {
+            color: var(--text-dim);
+        }
+
+        .form-input:focus,
+        .form-select:focus {
+            outline: none;
+            background: rgba(45, 52, 73, 0.8);
+        }
+
+        .form-select {
+            appearance: none;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='7.4' viewBox='0 0 12 7.4'%3E%3Cpath fill='%23dae2fd' d='M0 0l6 7.4 6-7.4z'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: right 8px center;
+            padding-right: 40px;
+        }
+
+        .form-textarea {
+            background: var(--input-dark);
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            font-size: 16px;
+            color: var(--text-light);
+            font-family: inherit;
+            min-height: 132px;
+            resize: vertical;
+        }
+
+        .form-textarea::placeholder {
+            color: var(--text-dim);
+        }
+
+        .form-textarea:focus {
+            outline: none;
+            background: rgba(45, 52, 73, 0.8);
+        }
+
+        .btn-submit {
+            background: var(--button-gradient);
+            color: #002e6a;
+            padding: 24px;
+            border-radius: 8px;
+            border: none;
+            font-size: 12px;
+            font-weight: 600;
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            cursor: pointer;
+            margin-top: 12px;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(77, 142, 255, 0.2);
+        }
+
+        .btn-submit:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        /* FOOTER */
+        footer {
+            background: var(--darker);
+            border-top: 1px solid var(--border-light);
+            padding: 49px 64px 24px;
+        }
+
+        .footer-container {
+            max-width: 1440px;
+            margin: 0 auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+            padding-bottom: 36px;
+            margin-bottom: 25px;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .footer-section h3 {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-light);
+            letter-spacing: 0.05em;
+            text-transform: uppercase;
+            margin-bottom: 24px;
+        }
+
+        .footer-logo {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--accent-light);
+            letter-spacing: -0.02em;
+            margin-bottom: 24px;
+        }
+
+        .footer-desc {
+            font-size: 16px;
+            color: var(--text-muted);
+            line-height: 1.5;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .footer-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 16px;
+            transition: color 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-light);
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 24px;
+        }
+
+        .social-link {
+            width: 40px;
+            height: 40px;
+            backdrop-filter: blur(6px);
+            background: rgba(30, 41, 59, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .social-link:hover {
+            border-color: var(--accent-light);
+        }
+
+        .social-link img {
+            width: 100%;
+            height: 100%;
+            padding: 8px;
+        }
+
+        .footer-copyright {
+            text-align: center;
+            font-size: 16px;
+            color: rgba(194, 198, 214, 0.6);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+        }
+
+        /* ALERTS */
+        .alert {
+            position: fixed;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            z-index: 999;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        .alert.success {
+            background: #10b981;
+            color: white;
+        }
+
+        .alert.error {
+            background: #ef4444;
+            color: white;
+        }
+
+        @keyframes slideDown {
+            from {
+                transform: translateX(-50%) translateY(-20px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(-50%) translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                padding: 0 32px;
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(6, 1fr);
+            }
+
+            .category-card.large {
+                grid-column: span 6;
+            }
+
+            .category-card.medium {
+                grid-column: span 3;
+            }
+
+            .custom-pc-container {
+                grid-template-columns: 1fr;
+            }
+
+            .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .reviews-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .contact-card {
+                grid-template-columns: 1fr;
+                padding: 40px;
+                gap: 40px;
+            }
+
+            .footer-main {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .nav-container {
+                padding: 0 32px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+            }
+
+            .achievements-container {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 16px;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .category-card,
+            .category-card.large,
+            .category-card.medium {
+                grid-column: span 1;
+            }
+
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .reviews-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .footer-main {
+                grid-template-columns: 1fr;
+            }
+
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- NAVIGATION -->
+    <nav>
+        <div class="nav-container">
+            <div class="nav-logo">QUANTUM FORGE</div>
+            <ul class="nav-links">
+                <li><a href="#systems" class="active">Systems</a></li>
+                <li><a href="#components">Components</a></li>
+                <li><a href="#laptops">Laptops</a></li>
+                <li><a href="#custom">Custom Build</a></li>
+                <li><a href="#services">Services</a></li>
+            </ul>
+            <div class="nav-actions">
+                <button class="nav-btn">🔍</button>
+                <button class="nav-btn">👤</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO SECTION -->
+    <section class="hero" id="systems">
+        <div class="hero-bg">
+            <img src="https://www.figma.com/api/mcp/asset/eeaead87-0c6c-4fbb-9222-b4bebce5e22c" alt="Background">
+        </div>
+        <div class="hero-gradient"></div>
+        <div class="hero-content">
+            <div class="hero-text">
+                <h2>PRECISION ENGINEERING</h2>
+                <h1>Build Your Dream.<br>We'll Handle the<br><span class="highlight">Hardware.</span></h1>
+                <p>From pixel-perfect custom rigs to expert repairs, we provide the precision-engineered components and services that power your performance.</p>
+                <div class="hero-buttons">
+                    <button class="btn btn-primary">EXPLORE CUSTOM BUILDS</button>
+                    <button class="btn btn-secondary">BROWSE COMPONENTS</button>
+                </div>
+            </div>
+            <div class="hero-image">
+                <div class="hero-image-card">
+                    <img src="https://www.figma.com/api/mcp/asset/2a1b6eb7-5146-44b6-894b-9a9491cc3453" alt="Premium Build">
+                </div>
+                <div class="hero-badge">
+                    <img src="https://www.figma.com/api/mcp/asset/27feee35-62f2-4564-b0ae-2392b739e42a" alt="Icon">
+                    <span class="hero-badge-text">ULTRA PERFORMANCE</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ACHIEVEMENTS -->
+    <section class="achievements">
+        <div class="achievements-container">
+            <div class="achievement-item">
+                <div class="achievement-number">10k+</div>
+                <div class="achievement-label">Custom Builds</div>
+            </div>
+            <div class="achievement-item">
+                <div class="achievement-number">4.9/5</div>
+                <div class="achievement-label">Customer Rating</div>
+            </div>
+            <div class="achievement-item">
+                <div class="achievement-number">Same-Day</div>
+                <div class="achievement-label">Upgrades Available</div>
+            </div>
+            <div class="achievement-item">
+                <div class="achievement-number">Lifetime</div>
+                <div class="achievement-label">Tech Support</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PRODUCT CATEGORIES -->
+    <section class="categories" id="components">
+        <div class="categories-header">
+            <div class="section-header">
+                <div class="section-tag">THE ARMORY</div>
+                <div class="section-title">Curated Categories</div>
+            </div>
+            <a href="#" class="view-all">VIEW ALL INVENTORY →</a>
+        </div>
+
+        <div class="categories-grid">
+            <!-- Large Card -->
+            <div class="category-card large">
+                <div class="category-card-bg">
+                    <img src="https://www.figma.com/api/mcp/asset/8369c043-c17d-428d-a5f8-c9a5c219ab76" alt="Gaming PCs">
+                </div>
+                <div class="category-card-gradient"></div>
+                <div class="category-card-content">
+                    <div class="category-tag">ELITE SERIES</div>
+                    <div class="category-title">Gaming PCs</div>
+                    <p class="category-desc">Built for the most demanding titles and competitive frame rates.</p>
+                </div>
+            </div>
+
+            <!-- Side Column -->
+            <div style="grid-column: span 4; display: flex; flex-direction: column; gap: 24px;">
+                <div class="category-card medium tall">
+                    <div class="category-card-bg">
+                        <img src="https://www.figma.com/api/mcp/asset/8735c732-e77c-4fd2-bbc6-c69b3097abe9" alt="Components">
+                    </div>
+                    <div class="category-card-gradient"></div>
+                    <div class="category-card-content">
+                        <div class="category-title">Components</div>
+                    </div>
+                </div>
+                <div class="category-card medium tall">
+                    <div class="category-card-bg">
+                        <img src="https://www.figma.com/api/mcp/asset/a7a6f80b-a91c-4dfb-980a-7cfaba4483ca" alt="Laptops">
+                    </div>
+                    <div class="category-card-gradient"></div>
+                    <div class="category-card-content">
+                        <div class="category-title">Laptops</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="categories-grid" style="grid-template-columns: repeat(2, 1fr); margin-bottom: 0;">
+            <div class="category-card">
+                <div class="category-card-bg">
+                    <img src="https://www.figma.com/api/mcp/asset/b671d410-f441-48b4-94df-d549a46f6e49" alt="Accessories">
+                </div>
+                <div class="category-card-gradient"></div>
+                <div class="category-card-content">
+                    <div class="category-title">Accessories</div>
+                </div>
+            </div>
+            <div class="category-card">
+                <div class="category-card-bg">
+                    <img src="https://www.figma.com/api/mcp/asset/3abfad40-3c4e-4185-a931-a99cb83b369e" alt="Networking">
+                </div>
+                <div class="category-card-gradient"></div>
+                <div class="category-card-content">
+                    <div class="category-title">Networking</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CUSTOM PC SECTION -->
+    <section class="custom-pc" id="custom">
+        <div class="custom-pc-container">
+            <div class="custom-pc-image">
+                <img src="https://www.figma.com/api/mcp/asset/1df7753c-95cb-4811-b2ea-36a2377460ba" alt="Expert PC Building">
+            </div>
+            <div class="custom-pc-content">
+                <h2>THE QUANTUM LAB</h2>
+                <h1>You dream it. We build it.</h1>
+                <p>Whether you're rendering 4K video or climbing the ranks in competitive play, our experts recommend the perfect balance of performance and budget. No robotic templates—just real gamers building real machines.</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <img src="https://www.figma.com/api/mcp/asset/27feee35-62f2-4564-b0ae-2392b739e42a" alt="Check" class="feature-icon">
+                        <span class="feature-text">Custom loop liquid cooling specialists</span>
+                    </div>
+                    <div class="feature-item">
+                        <img src="https://www.figma.com/api/mcp/asset/27feee35-62f2-4564-b0ae-2392b739e42a" alt="Check" class="feature-icon">
+                        <span class="feature-text">48-hour rigorous stress testing</span>
+                    </div>
+                    <div class="feature-item">
+                        <img src="https://www.figma.com/api/mcp/asset/27feee35-62f2-4564-b0ae-2392b739e42a" alt="Check" class="feature-icon">
+                        <span class="feature-text">Professional cable management included</span>
+                    </div>
+                </div>
+
+                <button class="btn btn-primary" style="width: auto; margin-top: 24px;">REQUEST A CUSTOM QUOTE</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICES SECTION -->
+    <section class="services" id="services">
+        <div class="services-header">
+            <h2 class="section-tag" style="text-align: center; width: 100%; margin-bottom: 4px;">SERVICE CENTER</h2>
+            <h1 class="section-title" style="text-align: center; width: 100%; margin-bottom: 8px;">Give Your Rig a New Life</h1>
+            <p style="text-align: center; width: 100%; color: var(--text-muted); margin-bottom: 0;">From simple memory upgrades to complex motherboard repairs, we handle your tech with surgical precision.</p>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <img src="https://www.figma.com/api/mcp/asset/8848edc9-8b1c-46d6-85d4-78c9834ff000" alt="Desktop Repairs" class="service-icon">
+                <h3 class="service-title">Desktop Repairs</h3>
+                <p class="service-desc">Component failure diagnosis, blue screen troubleshooting, and hardware replacement.</p>
+                <a href="#" class="service-link"><span class="service-link-text">LEARN MORE</span></a>
+            </div>
+
+            <div class="service-card">
+                <img src="https://www.figma.com/api/mcp/asset/b1bf4b55-dfc2-4579-ba56-a28a1d94114e" alt="RAM/SSD Upgrades" class="service-icon">
+                <h3 class="service-title">RAM/SSD Upgrades</h3>
+                <p class="service-desc">Instant performance boosts with high-speed memory and lightning-fast NVMe storage.</p>
+                <a href="#" class="service-link"><span class="service-link-text">LEARN MORE</span></a>
+            </div>
+
+            <div class="service-card">
+                <img src="https://www.figma.com/api/mcp/asset/cbbd8190-3d95-46e0-8eee-54b79e446933" alt="Deep Cleaning" class="service-icon">
+                <h3 class="service-title">Deep Cleaning</h3>
+                <p class="service-desc">Thermal paste re-application and compressed air detailing for lower temperatures.</p>
+                <a href="#" class="service-link"><span class="service-link-text">LEARN MORE</span></a>
+            </div>
+
+            <div class="service-card">
+                <img src="https://www.figma.com/api/mcp/asset/fb16b30d-2a9c-4ca5-bf8c-2d6f21b918aa" alt="Troubleshooting" class="service-icon">
+                <h3 class="service-title">Troubleshooting</h3>
+                <p class="service-desc">Software conflicts, driver issues, and BIOS updates handled by experts.</p>
+                <a href="#" class="service-link"><span class="service-link-text">LEARN MORE</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- REVIEWS SECTION -->
+    <section class="reviews">
+        <div class="reviews-container">
+            <div class="reviews-header">
+                <h1 class="section-title">What the Forge Community Says</h1>
+            </div>
+
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="review-stars">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                    </div>
+                    <p class="review-text">"Actually talked to a human who knew their stuff. My rig runs cooler than ever after their deep clean service. Truly elite service."</p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background: #4d8eff;">JD</div>
+                        <div class="review-info">
+                            <h4>Jason D.</h4>
+                            <p>Competitive Streamer</p>
+                        </div>
+                    </div>
+                    <img src="https://www.figma.com/api/mcp/asset/93689d10-a272-44c7-9b53-05664b6e0b6f" alt="Quote" class="review-badge">
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                    </div>
+                    <p class="review-text">"Quantum Forge built my workstation for 3D rendering. The cable management is a work of art. Not a single crash in six months."</p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background: #6f00be;">SM</div>
+                        <div class="review-info">
+                            <h4>Sarah M.</h4>
+                            <p>VFX Artist</p>
+                        </div>
+                    </div>
+                    <img src="https://www.figma.com/api/mcp/asset/93689d10-a272-44c7-9b53-05664b6e0b6f" alt="Quote" class="review-badge">
+                </div>
+
+                <div class="review-card">
+                    <div class="review-stars">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                        <img src="https://www.figma.com/api/mcp/asset/f0bea2fc-e753-489f-8c87-42efcc03c0b2" alt="Star">
+                    </div>
+                    <p class="review-text">"Same-day SSD upgrade saved my project deadline. Transparent pricing and the staff explained everything without the jargon."</p>
+                    <div class="review-author">
+                        <div class="review-avatar" style="background: #009eb9;">RK</div>
+                        <div class="review-info">
+                            <h4>Robert K.</h4>
+                            <p>Software Architect</p>
+                        </div>
+                    </div>
+                    <img src="https://www.figma.com/api/mcp/asset/93689d10-a272-44c7-9b53-05664b6e0b6f" alt="Quote" class="review-badge">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ SECTION -->
+    <section class="faq">
+        <div class="faq-header">
+            <h1 class="section-title">Frequently Asked Questions</h1>
+        </div>
+
+        <div class="faq-list">
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>What kind of warranty comes with a custom build?</h3>
+                    <img src="https://www.figma.com/api/mcp/asset/fbc4c039-1450-4c4f-980e-a208e5259668" alt="Toggle" class="faq-toggle">
+                </div>
+                <div class="faq-answer">
+                    All custom builds come with a 2-year comprehensive warranty covering parts and labor. We also offer optional extended protection plans.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>How long does a custom PC build take?</h3>
+                    <img src="https://www.figma.com/api/mcp/asset/fbc4c039-1450-4c4f-980e-a208e5259668" alt="Toggle" class="faq-toggle">
+                </div>
+                <div class="faq-answer">
+                    Most builds take 5-7 business days from order to delivery. We prioritize quality over speed, ensuring rigorous testing before it ships to you.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <div class="faq-question">
+                    <h3>Can I bring my own parts for assembly?</h3>
+                    <img src="https://www.figma.com/api/mcp/asset/fbc4c039-1450-4c4f-980e-a208e5259668" alt="Toggle" class="faq-toggle">
+                </div>
+                <div class="faq-answer">
+                    Absolutely! We offer BYOPC (Bring Your Own PC) assembly services. Just bring your components and we'll assemble them with our expert care and testing.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT FORM SECTION -->
+    <section class="contact">
+        <div class="contact-container">
+            <div class="contact-card">
+                <div class="contact-info">
+                    <h1>Need a hand with your hardware?</h1>
+                    <p>Drop us a line and one of our experts will get back to you within 2 hours. We're here to talk specs, budgets, and benchmarks.</p>
+
+                    <div class="contact-details">
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <img src="https://www.figma.com/api/mcp/asset/e1c24efe-0148-4386-b701-67ef3e9f0b73" alt="Email">
+                            </div>
+                            <span class="contact-text">forge@quantum.tech</span>
+                        </div>
+                        <div class="contact-detail">
+                            <div class="contact-icon">
+                                <img src="https://www.figma.com/api/mcp/asset/e975017f-a06f-435b-a183-510344d16405" alt="Phone">
+                            </div>
+                            <span class="contact-text">1-800-FORGE-PC</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="form-container">
+                    <form id="contactForm" onsubmit="handleFormSubmit(event)">
+                        <div class="form-group">
+                            <label class="form-label">Full Name</label>
+                            <input type="text" id="name" name="name" class="form-input" placeholder="John Forge" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Email Address</label>
+                            <input type="email" id="email" name="email" class="form-input" placeholder="john@example.com" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label class="form-label">Phone</label>
+                            <input type="tel" id="phone" name="phone" class="form-input" placeholder="+1 (555) 123-4567" required>
+                        </div>
+
+                        <button type="submit" class="btn-submit">GET FREE AUDIT FOR ₹1</button>
+                    </form>
+                    
+                    <p style="text-align: center; font-size: 12px; color: var(--text-muted); margin-top: 16px;">
+                        This will redirect you to complete the payment
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <div class="footer-container">
+            <div class="footer-main">
+                <div class="footer-section">
+                    <div class="footer-logo">QUANTUM FORGE</div>
+                    <p class="footer-desc">Precision engineered performance for creators, gamers, and professionals.</p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>SHOP</h3>
+                    <div class="footer-links">
+                        <a href="#systems">Custom PCs</a>
+                        <a href="#components">Components</a>
+                        <a href="#laptops">Laptops</a>
+                        <a href="#accessories">Accessories</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>SUPPORT</h3>
+                    <div class="footer-links">
+                        <a href="#">Returns</a>
+                        <a href="#">Shipping Info</a>
+                        <a href="#">Privacy Policy</a>
+                        <a href="#">Terms of Service</a>
+                    </div>
+                </div>
+
+                <div class="footer-section">
+                    <h3>CONNECT</h3>
+                    <div class="footer-socials">
+                        <a href="#" class="social-link">
+                            <img src="https://www.figma.com/api/mcp/asset/e64dd423-a513-4b50-82b5-69b5ddc6b3c2" alt="Twitter">
+                        </a>
+                        <a href="#" class="social-link">
+                            <img src="https://www.figma.com/api/mcp/asset/a95edc06-279a-40f9-a6d7-9b03a260de17" alt="Discord">
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-copyright">
+                © 2024 QUANTUM FORGE. PRECISION ENGINEERED PERFORMANCE.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // FAQ Toggle Functionality
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.querySelector('.faq-question').addEventListener('click', () => {
+                item.classList.toggle('open');
+            });
+        });
+
+        // Form Submission Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+
+            // Validate inputs
+            if (!name || !email || !phone) {
+                showAlert('Please fill in all fields', 'error');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showAlert('Please enter a valid email address', 'error');
+                return;
+            }
+
+            if (!isValidPhone(phone)) {
+                showAlert('Please enter a valid phone number', 'error');
+                return;
+            }
+
+            // Submit to Google Sheets via AppScript
+            const scriptUrl = 'https://script.google.com/macros/s/AKfycbyg8SbLmEfwxnwlMQtGr7s4OZ50NXt4WxsvXi_IRcrPQb4hhHD6gTKyzQZ8l6VUAM3QKw/exec';
+            
+            const submitBtn = event.target.querySelector('.btn-submit');
+            submitBtn.disabled = true;
+            submitBtn.textContent = 'SUBMITTING...';
+
+            // Create form data
+            const formData = new FormData();
+            formData.append('name', name);
+            formData.append('email', email);
+            formData.append('phone', phone);
+
+            // Try POST first, then fallback to GET
+            fetch(scriptUrl, {
+                method: 'POST',
+                body: formData,
+                mode: 'no-cors'
+            })
+            .then(() => {
+                console.log('Form data submitted');
+                showAlert('Form submitted! Redirecting to payment...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'https://payments.cashfree.com/forms/getaudit';
+                }, 1500);
+            })
+            .catch(error => {
+                console.log('POST failed, trying GET:', error);
+                // Fallback to GET request
+                const params = new URLSearchParams({
+                    name: name,
+                    email: email,
+                    phone: phone
+                });
+                
+                return fetch(scriptUrl + '?' + params.toString(), {
+                    method: 'GET',
+                    mode: 'no-cors'
+                });
+            })
+            .then(() => {
+                showAlert('Redirecting to payment...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'https://payments.cashfree.com/forms/getaudit';
+                }, 1500);
+            })
+            .catch(error => {
+                console.log('Form submission error:', error);
+                showAlert('Redirecting to payment...', 'success');
+                setTimeout(() => {
+                    window.location.href = 'https://payments.cashfree.com/forms/getaudit';
+                }, 1000);
+            })
+            .finally(() => {
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'GET FREE AUDIT FOR ₹1';
+            });
+        }
+
+        // Email validation
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Phone validation (basic)
+        function isValidPhone(phone) {
+            const phoneRegex = /^[+]?[(]?[0-9]{3}[)]?[-\s.]?[0-9]{3}[-\s.]?[0-9]{4,6}$/;
+            return phoneRegex.test(phone.replace(/\s/g, ''));
+        }
+
+        // Alert Display
+        function showAlert(message, type) {
+            const alert = document.createElement('div');
+            alert.className = `alert ${type}`;
+            alert.textContent = message;
+            document.body.appendChild(alert);
+
+            setTimeout(() => {
+                alert.remove();
+            }, 4000);
+        }
+
+        // Smooth scroll for nav links
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                const target = document.querySelector(link.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
